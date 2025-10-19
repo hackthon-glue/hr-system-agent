@@ -1,0 +1,78 @@
+# Amazon Bedrock AgentCore 設定ファイル
+
+# ランタイム設定
+runtime:
+  # エントリーポイント（メインファイル）
+  entrypoint: main.py
+
+  # ハンドラークラス/関数
+  handler: HRAgentSystem
+
+  # Python バージョン
+  python_version: "3.11"
+
+  # 依存関係
+  requirements: requirements.txt
+
+# 環境変数
+environment:
+  # Bedrock モデル
+  BEDROCK_MODEL: "anthropic.claude-3-5-sonnet-20240620-v1:0"
+
+  # AWS リージョン
+  AWS_REGION: "ap-northeast-1"
+
+  # ログレベル
+  LOG_LEVEL: "INFO"
+
+# リソース設定
+resources:
+  # メモリ (MB)
+  memory: 4096
+
+  # タイムアウト (秒)
+  timeout: 600
+
+  # CPU (vCPU単位)
+  cpu: 2048
+
+# 可観測性設定
+observability:
+  # CloudWatch Logs
+  cloudwatch_logs: true
+
+  # X-Ray トレーシング
+  tracing: true
+
+  # メトリクス
+  metrics:
+    enabled: true
+    namespace: "HRAgentSystem"
+
+# オートスケーリング
+autoscaling:
+  # 最小インスタンス数
+  min_instances: 1
+
+  # 最大インスタンス数
+  max_instances: 10
+
+  # ターゲット使用率 (%)
+  target_utilization: 70
+
+# ネットワーク設定（オプション）
+network:
+  # VPC設定（必要な場合）
+  # vpc_id: "vpc-xxxxx"
+  # subnet_ids:
+  #   - "subnet-xxxxx"
+  #   - "subnet-yyyyy"
+  # security_group_ids:
+  #   - "sg-xxxxx"
+
+# タグ
+tags:
+  Environment: "production"
+  Project: "HR-Agent-System"
+  ManagedBy: "AgentCore"
+  CostCenter: "Engineering"

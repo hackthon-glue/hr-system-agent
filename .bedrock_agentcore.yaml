@@ -1,0 +1,41 @@
+default_agent: HrAgent
+agents:
+  HrAgent:
+    name: HrAgent
+    entrypoint: /Users/bayashi/Desktop/aws-hackthon-personal/agents/main.py
+    platform: linux/arm64
+    container_runtime: none
+    source_path: /Users/bayashi/Desktop/aws-hackthon-personal/agents
+    aws:
+      execution_role: arn:aws:iam::553113730995:role/AmazonBedrockAgentCoreSDKRuntime-ap-northeast-1-f8f04ed8e7
+      execution_role_auto_create: false
+      account: '553113730995'
+      region: ap-northeast-1
+      ecr_repository: 553113730995.dkr.ecr.ap-northeast-1.amazonaws.com/hragent-ecr
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: HrAgent-uVxcle2LzN
+      agent_arn: arn:aws:bedrock-agentcore:ap-northeast-1:553113730995:runtime/HrAgent-uVxcle2LzN
+      agent_session_id: d1e58bb8-5fb9-435b-9d5f-b7e052fab45f
+    codebuild:
+      project_name: bedrock-agentcore-hragent-builder
+      execution_role: arn:aws:iam::553113730995:role/AmazonBedrockAgentCoreSDKCodeBuild-ap-northeast-1-f8f04ed8e7
+      source_bucket: bedrock-agentcore-codebuild-sources-553113730995-ap-northeast-1
+    memory:
+      mode: STM_AND_LTM
+      memory_id: HrAgent_mem-7IveWdDI3w
+      memory_arn: arn:aws:bedrock-agentcore:ap-northeast-1:023487747239:memory/HrAgent_mem-7IveWdDI3w
+      memory_name: HrAgent_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: false
+      was_created_by_toolkit: true
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
